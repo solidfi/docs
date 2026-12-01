@@ -1,0 +1,42 @@
+---
+title: 'Errors'
+description: 'Error response format and HTTP status codes returned by the Solid v2 API'
+---
+
+When a request fails, the Solid v2 API returns an HTTP error status code and a JSON body that describes the error.
+
+## Error object
+
+```json
+{
+  "request_id": "req_01900e959896706b870affad1b4d71dd",
+  "client_id": "",
+  "method": "GET",
+  "status": 404,
+  "error": {
+    "code": "ERROR_CODE_RESOURCE_NOT_FOUND",
+    "message": "cannot find account by id in qldb",
+    "field_name": ""
+  },
+  "created_at": "2024-06-12T22:33:23Z"
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `request_id` | Unique ID of the request |
+| `client_id` | Client ID associated with the request |
+| `method` | HTTP method of the request |
+| `status` | HTTP status code of the response |
+| `error.code` | Error code, for example `ERROR_CODE_INVALID_FIELD` |
+| `error.message` | Human-readable description of the error |
+| `error.field_name` | Request field that caused the error, when the error applies to a specific field |
+| `created_at` | Time the error occurred |
+
+## HTTP status codes
+
+| Status code | Meaning | Example `error.code` |
+| --- | --- | --- |
+| `400` | Bad request. The request body or a field is invalid. | `ERROR_CODE_INVALID_FIELD`, `ERROR_CODE_INVALID_REQUEST_BODY` |
+| `401` | Unauthorized. The request is not authenticated. | `ERROR_CODE_UNAUTHORIZED` |
+| `404` | Not found. The requested resource does not exist. | `ERROR_CODE_RESOURCE_NOT_FOUND` |
